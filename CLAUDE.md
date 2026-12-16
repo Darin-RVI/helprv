@@ -13,8 +13,8 @@ A Hugo site that serves as a knowledge base of information on RVs and the RV lif
 ## Commands
 
 - `hugo server` (or `npm start`) runs the local preview at <http://localhost:1313/>
-- `npm run build:dev` / `build:si` / `build:prd` builds that environment into `public/`
-- `npm run deploy:dev` / `deploy:si` / `deploy:prd` builds and deploys it with Wrangler
+- `npm run build:dev` / `build:test` / `build:prd` builds that environment into `public/`
+- `npm run deploy:dev` / `deploy:test` / `deploy:prd` builds and deploys it with Wrangler
 - `hugo mod get -u && hugo mod tidy` updates the theme modules
 
 The repo lives on a network share (`H:` = `\\MEDIA01\helprv.com`), where `npm install` takes hours. Don't add npm dependencies. Run Wrangler through `npx -y wrangler@4`, which keeps it in the local npm cache on `C:`.
@@ -28,14 +28,14 @@ Hosted on **Cloudflare Workers static assets**, configured in `wrangler.jsonc`. 
 | Env | Hugo `--environment` | Wrangler | Worker | URL |
 | --- | --- | --- | --- | --- |
 | dev | `dev` | `--env dev` | `helprv-dev` | <https://dev.helprv.com> |
-| si (system integration) | `si` | `--env si` | `helprv-si` | <https://si.helprv.com> |
+| test | `test` | `--env test` | `helprv-test` | <https://test.helprv.com> |
 | prd | `production` | (top level) | `helprv` | <https://helprv.com> |
 
-- **Deploys run from GitHub Actions** (`.github/workflows/deploy.yml`, repo `Darin-RVI/HelpRV`): a push to branch `development` deploys dev, `test` deploys si, and `release` deploys prd. Promote changes by merging `development` → `test` → `release`. Never push or merge to `release` unless the user asks. The `npm run deploy:*` scripts are only for manual deploys.
+- **Deploys run from GitHub Actions** (`.github/workflows/deploy.yml`, repo `Darin-RVI/HelpRV`): a push to branch `development` deploys dev, `test` deploys test, and `release` deploys prd. Promote changes by merging `development` → `test` → `release`. Never push or merge to `release` unless the user asks. The `npm run deploy:*` scripts are only for manual deploys.
 - The workflow needs the secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. Keep the Hugo version in the workflow (`HUGO_VERSION`) in step with the one used locally.
 - Hugo config is split by environment: shared settings live in `config/_default/hugo.toml`, and each `config/<env>/hugo.toml` sets only `baseURL` and other values specific to that environment. Put new shared settings in `_default`.
 - `prd.helprv.com` and `www.helprv.com` should 301 to `https://helprv.com` through Cloudflare Redirect Rules, not by serving a second copy of the site.
-- Every environment except `production` emits `<meta name="robots" content="noindex">` (theme `hugo.IsProduction` check) and a `Disallow: /` robots.txt (`layouts/robots.txt`). Keep it that way so dev and si stay out of search results.
+- Every environment except `production` emits `<meta name="robots" content="noindex">` (theme `hugo.IsProduction` check) and a `Disallow: /` robots.txt (`layouts/robots.txt`). Keep it that way so dev and test stay out of search results.
 - Domain: registered at Dynu. DNS should be managed by Cloudflare (nameservers changed at Dynu). Claude has no access to Dynu.
 - Keep the site fully static. Don't add anything that needs a server unless a Cloudflare feature is chosen for it on purpose.
 

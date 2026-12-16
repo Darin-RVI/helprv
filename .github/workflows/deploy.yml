@@ -1,7 +1,7 @@
 # Build the Hugo site and deploy it to Cloudflare Workers.
 # Branch -> site (GitHub Environment name in brackets):
 #   development -> https://dev.helprv.com  [dev] (Hugo env "dev",        Wrangler env "dev", Worker helprv-dev)
-#   test        -> https://si.helprv.com   [si]  (Hugo env "si",         Wrangler env "si",  Worker helprv-si)
+#   test        -> https://test.helprv.com [test] (Hugo env "test",      Wrangler env "test", Worker helprv-test)
 #   release     -> https://helprv.com      [prd] (Hugo env "production", Wrangler top level, Worker helprv)
 # Secrets (repo or per GitHub Environment): CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID.
 name: Deploy
@@ -25,15 +25,15 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     environment:
-      name: ${{ github.ref_name == 'release' && 'prd' || github.ref_name == 'test' && 'si' || 'dev' }}
-      url: ${{ github.ref_name == 'release' && 'https://helprv.com' || github.ref_name == 'test' && 'https://si.helprv.com' || 'https://dev.helprv.com' }}
+      name: ${{ github.ref_name == 'release' && 'prd' || github.ref_name == 'test' && 'test' || 'dev' }}
+      url: ${{ github.ref_name == 'release' && 'https://helprv.com' || github.ref_name == 'test' && 'https://test.helprv.com' || 'https://dev.helprv.com' }}
     steps:
       - name: Pick environment for this branch
         id: target
         run: |
           case "${GITHUB_REF_NAME}" in
             development) echo "hugo=dev"        >> "$GITHUB_OUTPUT"; echo "wrangler=dev" >> "$GITHUB_OUTPUT" ;;
-            test)        echo "hugo=si"         >> "$GITHUB_OUTPUT"; echo "wrangler=si"  >> "$GITHUB_OUTPUT" ;;
+            test)        echo "hugo=test"       >> "$GITHUB_OUTPUT"; echo "wrangler=test" >> "$GITHUB_OUTPUT" ;;
             release)     echo "hugo=production" >> "$GITHUB_OUTPUT"; echo "wrangler="    >> "$GITHUB_OUTPUT" ;;
             *)   echo "Branch ${GITHUB_REF_NAME} does not deploy." >&2; exit 1 ;;
           esac

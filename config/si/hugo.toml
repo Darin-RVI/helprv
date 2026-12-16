@@ -1,3 +1,0 @@
-# si.helprv.com (system integration): build with  hugo --environment si
-baseURL = 'https://si.helprv.com/'
-enableRobotsTXT = true

@@ -1,7 +1,7 @@
 // Cloudflare Workers static-asset hosting for HelpRV.
 // Each environment is its own Worker serving the Hugo build in ./public.
 //   prd: npm run deploy:prd  -> Worker "helprv"      -> helprv.com (prd.helprv.com and www redirect here)
-//   si:  npm run deploy:si   -> Worker "helprv-si"   -> si.helprv.com
+//   test: npm run deploy:test -> Worker "helprv-test" -> test.helprv.com
 //   dev: npm run deploy:dev  -> Worker "helprv-dev"  -> dev.helprv.com
 // Custom domains need the helprv.com zone to be active in this Cloudflare account.
 {
@@ -17,11 +17,11 @@
     { "pattern": "helprv.com", "custom_domain": true }
   ],
   "env": {
-    "si": {
-      "name": "helprv-si",
+    "test": {
+      "name": "helprv-test",
       "workers_dev": false,
       "routes": [
-        { "pattern": "si.helprv.com", "custom_domain": true }
+        { "pattern": "test.helprv.com", "custom_domain": true }
       ]
     },
     "dev": {
