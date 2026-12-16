@@ -1,0 +1,12 @@
+{{ $sectionTitle := .Scratch.Get "sectionTitle" }}
+{{ with index hugo.Data.landing $sectionTitle }}
+  {{ if .enable }}
+    <section id="{{ $sectionTitle }}"><div class="container mt-100 mt-60">
+      {{ with .title }}<h2 class="title fw-bold mb-4 text-center">{{ . }}</h2>{{ end }}
+      {{ with .subtitle }}<p class="text-muted para-desc mb-4 text-center">{{ . | markdownify }}</p>{{ end }}
+      <div class="row justify-content-center"><div class="col-lg-8">
+        {{ range .items }}{{ $path := .imagePath | default "images" }}{{ $before := printf "%s/%s" $path .imageBefore }}{{ $after := printf "%s/%s" $path .imageAfter }}{{ with and .imageBefore .imageAfter }}<div class="image-compare rounded-md border mb-3">{{ with resources.Get $before }}<img src="{{ .RelPermalink }}" alt="Before">{{ end }}{{ with resources.Get $after }}<img src="{{ .RelPermalink }}" alt="After">{{ end }}</div>{{ end }}{{ end }}
+      </div></div>
+    </div></section>
+  {{ end }}
+{{ end }}

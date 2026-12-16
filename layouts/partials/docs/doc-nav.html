@@ -1,0 +1,100 @@
+<hr class="doc-hr">
+<div id="doc-nav" class="d-print-none">
+    {{ $currentPage := . }}
+    {{ $rvSection := site.GetPage "/docs/getting-started/types-of-rving" }}
+    {{ if and $rvSection (strings.HasPrefix $currentPage.RelPermalink $rvSection.RelPermalink) }}
+        {{ $sequence := slice $rvSection }}
+        {{ range $rvSection.RegularPagesRecursive.ByWeight }}
+            {{ $sequence = $sequence | append . }}
+        {{ end }}
+        {{ $currentIndex := 0 }}
+        {{ range $index, $page := $sequence }}
+            {{ if eq $page.RelPermalink $currentPage.RelPermalink }}
+                {{ $currentIndex = $index }}
+            {{ end }}
+        {{ end }}
+        {{ $previousIndex := mod (add $currentIndex (sub (len $sequence) 1)) (len $sequence) }}
+        {{ $nextIndex := mod (add $currentIndex 1) (len $sequence) }}
+        {{ $previousPage := index $sequence $previousIndex }}
+        {{ $nextPage := index $sequence $nextIndex }}
+        {{ if eq $currentIndex 0 }}
+            {{ with site.GetPage "/docs/getting-started" }}{{ $previousPage = . }}{{ end }}
+        {{ end }}
+        <div class="row flex-xl-nowrap">
+            <div class="col-sm-6 pt-2 doc-prev">
+                <a href="{{ $previousPage.RelPermalink }}">
+                    <div class="card h-100 my-1">
+                        <div class="card-body py-2">
+                            <p class="card-title fs-5 fw-semibold lh-base mb-0"><i class="material-icons align-middle">navigate_before</i> {{ $previousPage.Title }}</p>
+                            {{ if site.Params.docs.navDesc }}
+                                <p class="card-text ms-2">{{ $previousPage.Description | truncate (site.Params.docs.navDescTrunc | default 40) }}</p>
+                            {{ end }}
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <div class="col-sm-6 pt-2 doc-next">
+                <a class="ms-auto" href="{{ $nextPage.RelPermalink }}">
+                    <div class="card h-100 my-1 text-end">
+                        <div class="card-body py-2">
+                            <p class="card-title fs-5 fw-semibold lh-base mb-0">{{ $nextPage.Title }} <i class="material-icons align-middle">navigate_next</i></p>
+                            {{ if site.Params.docs.navDesc }}
+                                <p class="card-text me-2">{{ $nextPage.Description | truncate (site.Params.docs.navDescTrunc | default 40) }}</p>
+                            {{ end }}
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    {{ else if and (eq $currentPage.RelPermalink "/docs/getting-started/") (site.GetPage "/docs/living-the-rv-life") }}
+        {{ $nextPage := site.GetPage "/docs/living-the-rv-life" }}
+        <div class="row flex-xl-nowrap">
+            <div class="col-sm-6 pt-2 doc-next ms-auto">
+                <a class="ms-auto" href="{{ $nextPage.RelPermalink }}">
+                    <div class="card h-100 my-1 text-end">
+                        <div class="card-body py-2">
+                            <p class="card-title fs-5 fw-semibold lh-base mb-0">{{ $nextPage.Title }} <i class="material-icons align-middle">navigate_next</i></p>
+                            {{ if site.Params.docs.navDesc }}
+                                <p class="card-text me-2">{{ $nextPage.Description | truncate (site.Params.docs.navDescTrunc | default 40) }}</p>
+                            {{ end }}
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    {{ else }}
+        {{ if or .Prev .Next }}
+            {{ $pages := where .Site.RegularPages "Section" .Section }}
+            <div class="row flex-xl-nowrap {{ if .Next }}{{ else }}flex-row-reverse{{ end }}">
+                {{ with $pages.Next . }}
+                    <div class="col-sm-6 pt-2 doc-next">
+                        <a href="{{ .RelPermalink }}">
+                            <div class="card h-100 my-1">
+                                <div class="card-body py-2">
+                                    <p class="card-title fs-5 fw-semibold lh-base mb-0"><i class="material-icons align-middle">navigate_before</i> {{ .Title }}</p>
+                                    {{ if site.Params.docs.navDesc }}
+                                        <p class="card-text ms-2">{{ .Description | truncate (site.Params.docs.navDescTrunc | default 40) }}</p>
+                                    {{ end }}
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                {{ end }}
+                {{ with $pages.Prev . }}
+                    <div class="col-sm-6 pt-2 doc-prev">
+                        <a class="ms-auto" href="{{ .RelPermalink }}">
+                            <div class="card h-100 my-1 text-end">
+                                <div class="card-body py-2">
+                                    <p class="card-title fs-5 fw-semibold lh-base mb-0">{{ .Title }} <i class="material-icons align-middle">navigate_next</i></p>
+                                    {{ if site.Params.docs.navDesc }}
+                                        <p class="card-text me-2">{{ .Description | truncate (site.Params.docs.navDescTrunc | default 40) }}</p>
+                                    {{ end }}
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                {{ end }}
+            </div>
+        {{ end }}
+    {{ end }}
+</div>

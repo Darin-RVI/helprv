@@ -1,0 +1,22 @@
+{{ $sectionTitle := .Scratch.Get "sectionTitle" }}
+{{ with index hugo.Data.landing $sectionTitle }}
+  {{ if .enable }}
+    <section id="{{ $sectionTitle }}" class="d-table w-100 overflow-hidden hero">
+      <div class="container"><div class="row mt-5 align-items-center">
+        <div class="col-lg-6 col-md-6"><div class="title-heading">
+          {{ with .badge }}<span class="badge bg-{{ if .soft }}soft-{{ else }}hard-{{ end }}{{ .color }} mb-1">{{ .text }}</span>{{ end }}
+          {{ with .title }}<h1 class="heading mt-0 mb-3">{{ . }}</h1>{{ end }}
+          {{ with .subtitle }}<p class="para-desc text-muted mb-0">{{ . | markdownify }}</p>{{ end }}
+          {{ with .ctaButton }}<a href="{{ relLangURL .url }}" class="btn btn-lg btn-primary me-2 mt-3">{{ .btnText }}</a>{{ end }}
+        </div></div>
+        <div class="col-lg-6 col-md-6 mt-4"><div class="classic-hero-image">
+          <figure class="figure mb-0">
+            <img src="/images/5th-wheels/brinkley-rv-5th-wheel-pulled-by-a-ram-1500.png" class="figure-img img-fluid mx-auto d-block mb-1" alt="Brinkley fifth-wheel RV pulled by a Ram 1500">
+            <figcaption class="figure-caption text-center">Image created with AI.</figcaption>
+          </figure>
+          {{ with .image }}{{ $image := . }}{{ $path := printf "%s/%s" (.path | default "images") .filename }}{{ with resources.Get $path }}<img src="{{ .RelPermalink }}" class="img-fluid mx-auto d-block" alt="{{ $image.alt | default "hero image" }}">{{ end }}{{ end }}
+        </div></div>
+      </div></div>
+    </section>
+  {{ end }}
+{{ end }}

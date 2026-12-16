@@ -1,0 +1,111 @@
+<!-- Navbar Start -->
+<header id="topnav">
+    <div class="container d-flex justify-content-between align-items-center">
+        <!-- Logo container-->
+        <a class="logo" aria-label="Home" href='{{ relLangURL "" }}'>
+            <div class="small">
+                {{ with resources.Get "images/logos/mark.svg" }}
+                        {{ .Content | safeHTML }}
+                {{ end }}
+            </div>
+            <div class="big">
+                {{ with resources.Get "images/logos/logo.svg" }}
+                        {{ .Content | safeHTML }}
+                {{ end }}
+            </div>
+        </a>
+        <!-- End Logo container-->
+
+        <div class="d-flex align-items-center">
+
+            <div id="navigation">
+                <!-- Navigation Menu -->
+                <ul class="navigation-menu nav-right">
+                    {{- range .Site.Menus.primary }}
+                    <li><a href="{{ relLangURL .URL }}">{{ .Name }}</a></li>
+                    {{ end }}
+                </ul><!--end navigation menu-->
+            </div><!--end navigation-->
+
+            <!-- Search Start -->
+            <div id="hrv-search" class="position-relative me-2">
+                <input id="hrv-search-input" class="form-control form-control-sm" type="search" placeholder="Search docs" aria-label="Search docs" autocomplete="off">
+                <div id="hrv-search-results" class="d-none"></div>
+            </div>
+            {{- $pages := where .Site.Pages "Section" "docs" -}}
+            <script>
+            (function () {
+                var docs = [
+                {{- range $pages }}{{ if not .IsHome }}
+                    {h: {{ .RelPermalink }}, t: {{ .Title }}, d: {{ with .Description }}{{ . }}{{ else }}{{ .Summary | plainify | htmlUnescape }}{{ end }}, c: {{ .Plain }}},
+                {{- end }}{{ end }}
+                ];
+                var input = document.getElementById('hrv-search-input');
+                var box = document.getElementById('hrv-search-results');
+                function esc(s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+                input.addEventListener('input', function () {
+                    var q = input.value.trim().toLowerCase();
+                    box.innerHTML = '';
+                    if (!q) { box.classList.add('d-none'); return; }
+                    var words = q.split(/\s+/);
+                    var hits = [];
+                    docs.forEach(function (p) {
+                        var t = p.t.toLowerCase(), d = (p.d || '').toLowerCase(), c = (p.c || '').toLowerCase(), score = 0;
+                        for (var i = 0; i < words.length; i++) {
+                            var w = words[i], s = 0;
+                            if (t.indexOf(w) > -1) s += 10;
+                            if (d.indexOf(w) > -1) s += 4;
+                            if (c.indexOf(w) > -1) s += 1;
+                            if (!s) { score = 0; break; }
+                            score += s;
+                        }
+                        if (score) hits.push({p: p, s: score});
+                    });
+                    hits.sort(function (a, b) { return b.s - a.s; });
+                    box.classList.remove('d-none');
+                    if (!hits.length) { box.innerHTML = '<div class="hrv-none">No results for "' + esc(input.value) + '"</div>'; return; }
+                    hits.slice(0, 6).forEach(function (h) {
+                        var a = document.createElement('a');
+                        a.href = h.p.h;
+                        a.innerHTML = '<strong>' + esc(h.p.t) + '</strong><span>' + esc((h.p.d || '').slice(0, 100)) + '</span>';
+                        box.appendChild(a);
+                    });
+                });
+                document.addEventListener('click', function (e) {
+                    if (!document.getElementById('hrv-search').contains(e.target)) box.classList.add('d-none');
+                });
+                input.addEventListener('keydown', function (e) {
+                    if (e.key === 'Escape') { box.classList.add('d-none'); input.blur(); }
+                    if (e.key === 'Enter') { var a = box.querySelector('a'); if (a) location.href = a.href; }
+                });
+            })();
+            </script>
+            <!-- Search End -->
+
+            <button id="mode" class="btn btn-icon btn-landing border-0 ms-2" type="button" aria-label="Toggle light/dark mode">
+                <span class="toggle-dark" title="Enable dark mode">
+                    <svg xmlns="http://www.w3.org/2000/svg" height="24" width="24" viewBox="0 0 48 48" fill="currentColor"><path d="M24 42q-7.5 0-12.75-5.25T6 24q0-7.5 5.25-12.75T24 6q.4 0 .85.025.45.025 1.15.075-1.8 1.6-2.8 3.95-1 2.35-1 4.95 0 4.5 3.15 7.65Q28.5 25.8 33 25.8q2.6 0 4.95-.925T41.9 22.3q.05.6.075.975Q42 23.65 42 24q0 7.5-5.25 12.75T24 42Zm0-3q5.45 0 9.5-3.375t5.05-7.925q-1.25.55-2.675.825Q34.45 28.8 33 28.8q-5.75 0-9.775-4.025T19.2 15q0-1.2.25-2.575.25-1.375.9-3.125-4.9 1.35-8.125 5.475Q9 18.9 9 24q0 6.25 4.375 10.625T24 39Z"/></svg>
+                </span>
+                <span class="toggle-light" title="Enable light mode">
+                    <svg xmlns="http://www.w3.org/2000/svg" height="24" width="24" viewBox="0 0 48 48" fill="currentColor"><circle cx="24" cy="24" r="8"/><path d="M24 4v6M24 38v6M4 24h6M38 24h6M9.9 9.9l4.2 4.2M33.9 33.9l4.2 4.2M9.9 38.1l4.2-4.2M33.9 14.1l4.2-4.2" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+                </span>
+            </button>
+
+            <div class="menu-extras ms-3 me-2">
+                <div class="menu-item">
+                    <!-- Mobile menu toggle-->
+                    <button class="navbar-toggle btn btn-icon btn-soft-light" id="isToggle" aria-label="toggleMenu" onclick="toggleMenu()">
+                        <div class="lines">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                    </button>
+                    <!-- End mobile menu toggle-->
+                </div>
+            </div>
+
+        </div>
+    </div><!--end container-->
+</header><!--end header-->
+<!-- Navbar End -->

@@ -1,0 +1,5 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 417 110" role="img" aria-label="HelpRV">
+  <style>.hrv-logo-dark{display:none}[data-dark-mode] .hrv-logo-light{display:none}[data-dark-mode] .hrv-logo-dark{display:inline}</style>
+  <image class="hrv-logo-light" href="/images/logo-for-light.png" width="417" height="110"/>
+  <image class="hrv-logo-dark" href="/images/logo-for-dark.png" width="417" height="110"/>
+</svg>

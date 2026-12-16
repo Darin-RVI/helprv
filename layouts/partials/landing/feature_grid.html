@@ -1,0 +1,16 @@
+{{ $sectionTitle := .Scratch.Get "sectionTitle" }}
+{{ with index hugo.Data.landing $sectionTitle }}
+  {{ if .enable }}
+    <section id="{{ $sectionTitle }}">
+      <div class="container mt-100 mt-60">
+        {{ with .title }}<h2 class="title fw-bold mb-4">{{ . }}</h2>{{ end }}
+        {{ with .subtitle }}<p class="text-muted para-desc mb-4">{{ . | markdownify }}</p>{{ end }}
+        <div class="row">
+          {{ range .items }}
+            <div class="col-md-4 col-12"><div class="d-flex features feature-primary p-3"><div class="flex-1"><h3 class="title">{{ .title }}</h3><p class="text-muted para mb-0">{{ .description | markdownify }}</p>{{ with .ctaLink }}<a href="{{ .url }}" class="mt-2 h6 text-primary">{{ .text | markdownify }}</a>{{ end }}</div></div></div>
+          {{ end }}
+        </div>
+      </div>
+    </section>
+  {{ end }}
+{{ end }}

@@ -1,0 +1,186 @@
+/* Indigo for text and icons; lightened in dark mode so it stays readable */
+:root { --hrv-accent-text: var(--bs-indigo, #6610f2); }
+[data-dark-mode] { --hrv-accent-text: #ba93f9; }
+/* Docs icons use Bootstrap indigo */
+#top-header .material-icons,
+#top-header .btn-soft,
+#top-header .btn-soft svg,
+#top-header ul svg,
+#top-header #mode,
+#top-header #mode svg,
+.sidebar .material-icons,
+main .material-icons {
+  color: var(--hrv-accent-text);
+}
+#top-header ul svg [fill]:not([fill="none"]),
+#top-header #mode svg [fill]:not([fill="none"]) { fill: currentColor; }
+
+/* Site-wide hover color */
+a:hover,
+a:focus-visible,
+.docs-links a:hover,
+.docs-sidebar a:hover,
+.docs-toc a:hover,
+#topnav a:hover { color: var(--hrv-accent-text) !important; }
+.card:hover .card-title { color: var(--hrv-accent-text); }
+.features.feature-full-bg:hover .card-title { color: #fff !important; }
+
+
+/* Inline code uses indigo instead of the theme's pink */
+code, :not(pre) > code, a > code { color: var(--hrv-accent-text); }
+
+/* Indigo accent for selection, focus, and active states */
+::selection { background: rgba(102, 16, 242, .9); color: #fff; }
+:focus-visible { outline-color: var(--bs-indigo, #6610f2); }
+.form-control:focus, .btn:focus, .btn:focus-visible { border-color: var(--bs-indigo, #6610f2); box-shadow: 0 0 0 .2rem rgba(102, 16, 242, .25); }
+a:active, .btn:active { color: var(--hrv-accent-text); }
+.card:hover { border-color: var(--bs-indigo, #6610f2); }
+
+/* Menu selected and primary accent use Bootstrap indigo */
+:root, [data-dark-mode] {
+  --primary: var(--bs-indigo, #6610f2);
+  --sidebar-primary: var(--hrv-accent-text);
+  --content-link-color: var(--hrv-accent-text);
+}
+.sidebar-menu li.current > a,
+.sidebar-menu li.current > a:before,
+.sidebar-menu li.current > button,
+.sidebar-menu li.current > button:before,
+.sidebar-menu li.current > button:after,
+.sidebar-menu .sidebar-dropdown.current > button { color: var(--hrv-accent-text) !important; }
+.sidebar-menu li.current > a { border-right-color: var(--bs-indigo, #6610f2) !important; }
+
+/* Search keys and badges: white text on indigo */
+:root, [data-dark-mode] {
+  --flexsearch-key-bg-color: var(--bs-indigo, #6610f2);
+  --flexsearch-key-color: #fff;
+  --flexsearch-after-bg-color: var(--bs-indigo, #6610f2);
+  --flexsearch-after-color: #fff;
+}
+.flexsearch-button-cmd-key,
+.flexsearch-button-key,
+.flexsearch-button-cmd-key *,
+.flexsearch-button-key * { color: #fff !important; fill: #fff; }
+.flexsearch-button-cmd-key,
+.flexsearch-button-key { background: var(--bs-indigo, #6610f2) !important; }
+
+
+/* Folder badge on cards: visible in both modes */
+:root, [data-dark-mode] { --feature-icon-faint: #9aa0b4; }
+
+
+
+
+/* Previous/Next card titles stay readable in both modes */
+:root, [data-dark-mode] { --doc-nav-title-link-color: var(--hrv-accent-text); }
+#doc-nav .card:hover .card-title { color: var(--hrv-accent-text) !important; }
+
+/* Breadcrumbs use --lotus-secondary in dark mode */
+[data-dark-mode] { --breadcrumb-item-color: var(--lotus-secondary, #8b5cf6); }
+
+[data-dark-mode] { --lotus-secondary: #8b5cf6; }
+
+#sidebar .sidebar-dropdown {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+#sidebar .sidebar-dropdown > .sidebar-section-link {
+  width: calc(100% - 40px);
+  flex: 1 1 0;
+  padding-right: 0.5rem;
+}
+
+#sidebar .sidebar-dropdown > button.sidebar-toggle {
+  width: 36px;
+  flex: 0 0 36px;
+  justify-content: center;
+  margin-left: auto;
+  padding-right: 0;
+  padding-left: 0;
+}
+
+#sidebar .sidebar-dropdown > button.sidebar-toggle::after {
+  right: 7px;
+}
+
+#sidebar .sidebar-dropdown > .sidebar-submenu {
+  flex: 0 0 100%;
+  width: 100%;
+}
+
+#sidebar .sidebar-dropdown > .sidebar-section-link::before {
+  content: none !important;
+}
+
+.getting-started-image {
+  float: right;
+  width: 38%;
+  max-width: 420px;
+  margin: 0 0 1rem 1.5rem;
+}
+
+.getting-started-image img {
+  height: auto;
+}
+
+.docs-card-image {
+  height: 180px;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  background: #f3f4f6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.docs-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 18%;
+  display: block;
+  background: #fff;
+}
+
+.docs-card-centered {
+  text-align: center;
+}
+
+.docs-card-centered .icon-color {
+  justify-content: center;
+}
+
+.docs-card-centered .docs-card-image {
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 90%;
+}
+
+.rv-type-image {
+  float: right;
+  width: 30%;
+  max-width: 320px;
+  height: auto;
+  margin: 0 0 1rem 1.5rem;
+}
+
+@media (max-width: 767px) {
+  .getting-started-image {
+    float: none;
+    display: block;
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto 1rem;
+  }
+
+  .rv-type-image {
+    float: none;
+    display: block;
+    width: 100%;
+    max-width: 320px;
+    height: auto;
+    margin: 0 auto 1rem;
+  }
+}

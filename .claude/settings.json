@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(hugo)",
+      "Bash(hugo --minify)",
+      "Bash(hugo version)",
+      "Bash(hugo server:*)",
+      "Bash(hugo mod graph)",
+      "Bash(hugo --environment:*)",
+      "Bash(npm run build:*)",
+      "Bash(npx wrangler deploy --dry-run:*)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)"
+    ],
+    "deny": [
+      "Edit(public/**)",
+      "Edit(resources/**)"
+    ]
+  }
+}

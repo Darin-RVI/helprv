@@ -1,0 +1,31 @@
+{{ $currentPage := .currentPage }}
+{{ $showIcons := .showIcons }}
+<ul>
+    {{ range .pages.ByWeight }}
+        {{ $page := . }}
+        {{ $active := in $currentPage.RelPermalink $page.RelPermalink }}
+        {{ if or $page.Sections $page.Pages }}
+            {{ $children := union $page.Sections $page.Pages }}
+            {{ $submenuID := printf "sidebar-submenu-%s" (replace $page.RelPermalink "/" "-") }}
+            <li class="sidebar-dropdown {{ if $showIcons }}{{ else }}no-icon{{ end }} {{ if $active }}current active{{ end }}">
+                <a class="sidebar-section-link" href="{{ $page.Permalink }}">
+                    {{ if $showIcons }}<i class="material-icons me-2">{{ $page.Params.icon | default "notes" }}</i>{{ end }}
+                    {{ $page.Title }}
+                </a>
+                {{ if $active }}
+                <button class="btn sidebar-toggle" type="button" aria-label="Toggle {{ $page.Title }} submenu" aria-controls="{{ $submenuID }}" aria-expanded="true"></button>
+                <div id="{{ $submenuID }}" class="sidebar-submenu d-block">
+                    {{ partial "docs/sidebar-menu.html" (dict "pages" $children "currentPage" $currentPage "showIcons" $showIcons) }}
+                </div>
+                {{ end }}
+            </li>
+        {{ else }}
+            <li class="{{ if $active }}current{{ end }} {{ if $showIcons }}{{ else }}no-icon{{ end }}">
+                <a class="sidebar-nested-link" href="{{ $page.Permalink }}">
+                    {{ if and $showIcons $page.Params.icon }}<i class="material-icons me-2">{{ $page.Params.icon }}</i>{{ end }}
+                    {{ $page.Title }}
+                </a>
+            </li>
+        {{ end }}
+    {{ end }}
+</ul>

@@ -1,0 +1,3 @@
+# dev.helprv.com: build with  hugo --environment dev
+baseURL = 'https://dev.helprv.com/'
+enableRobotsTXT = true

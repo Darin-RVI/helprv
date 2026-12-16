@@ -1,0 +1,69 @@
+# Landing page sections
+hero:
+  enable: true
+  weight: 10
+  template: hero
+
+  backgroundImage:
+    path: "images/templates/hero"
+    filename:
+      desktop: "gradient-desktop.webp"
+      mobile: "gradient-mobile.webp"
+
+  title: "Your guide to the RV lifestyle"
+  subtitle: Practical help for **getting started**, **living on the road**, **maintaining your rig**, **planning travel**, and **getting more from every trip**.
+
+  ctaButton:
+    icon: rocket_launch
+    btnText: "Get Started"
+    url: "/docs/getting-started/"
+
+featureGrid:
+  enable: true
+  weight: 20
+  template: feature grid
+
+  title: Explore HelpRV
+  subtitle: Browse our help topics, or use the search box above to find an answer fast.
+
+  items:
+    - title: Getting Started
+      icon: rocket_launch
+      description: New to RVing? Learn the basics, from choosing an RV to your first trip.
+      ctaLink:
+        text: Get started
+        url: /docs/getting-started/
+
+    - title: Living the RV Life
+      icon: holiday_village
+      description: Daily routines, budgeting, connectivity, and community for life on the road.
+      ctaLink:
+        text: Learn more
+        url: /docs/living-the-rv-life/
+
+    - title: RV Maintenance
+      icon: build
+      description: Checklists, seasonal care, and repair how-tos to keep your rig road-ready.
+      ctaLink:
+        text: Learn more
+        url: /docs/rv-maintenance/
+
+    - title: RV Travel
+      icon: map
+      description: Route planning, campgrounds, and travel advice for every kind of trip.
+      ctaLink:
+        text: Learn more
+        url: /docs/rv-travel/
+
+    - title: Tips and Tricks
+      icon: lightbulb
+      description: Handy hacks and lessons learned from the RV community.
+      ctaLink:
+        text: Learn more
+        url: /docs/tips-and-tricks/
+
+imageCompare:
+  enable: false
+  weight: 30
+  template: image compare
+  items: []

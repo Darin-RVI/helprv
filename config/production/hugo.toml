@@ -1,0 +1,3 @@
+# helprv.com (production): plain  hugo  builds this environment
+baseURL = 'https://helprv.com/'
+enableRobotsTXT = true

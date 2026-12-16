@@ -1,0 +1,10 @@
+resources/
+public/
+.hugo_build.lock
+
+# Claude Code personal settings
+.claude/settings.local.json
+
+# Node / Wrangler
+node_modules/
+.wrangler/

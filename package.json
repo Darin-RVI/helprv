@@ -1,0 +1,13 @@
+{
+  "name": "helprv.com",
+  "private": true,
+  "scripts": {
+    "start": "hugo server",
+    "build:dev": "hugo --minify --cleanDestinationDir --environment dev",
+    "build:si": "hugo --minify --cleanDestinationDir --environment si",
+    "build:prd": "hugo --minify --cleanDestinationDir --environment production",
+    "deploy:dev": "npm run build:dev && npx -y wrangler@4 deploy --env dev",
+    "deploy:si": "npm run build:si && npx -y wrangler@4 deploy --env si",
+    "deploy:prd": "npm run build:prd && npx -y wrangler@4 deploy --env=\"\""
+  }
+}
