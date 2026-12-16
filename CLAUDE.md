@@ -31,7 +31,7 @@ Hosted on **Cloudflare Workers static assets**, configured in `wrangler.jsonc`. 
 | si (system integration) | `si` | `--env si` | `helprv-si` | <https://si.helprv.com> |
 | prd | `production` | (top level) | `helprv` | <https://helprv.com> |
 
-- **Deploys run from GitHub Actions** (`.github/workflows/deploy.yml`, repo `Darin-RVI/HelpRV`): a push to branch `dev`, `si` or `prd` builds and deploys that site. Promote changes by merging `dev` → `si` → `prd`. Never push or merge to `prd` unless the user asks. The `npm run deploy:*` scripts are only for manual deploys.
+- **Deploys run from GitHub Actions** (`.github/workflows/deploy.yml`, repo `Darin-RVI/HelpRV`): a push to branch `development` deploys dev, `test` deploys si, and `release` deploys prd. Promote changes by merging `development` → `test` → `release`. Never push or merge to `release` unless the user asks. The `npm run deploy:*` scripts are only for manual deploys.
 - The workflow needs the secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. Keep the Hugo version in the workflow (`HUGO_VERSION`) in step with the one used locally.
 - Hugo config is split by environment: shared settings live in `config/_default/hugo.toml`, and each `config/<env>/hugo.toml` sets only `baseURL` and other values specific to that environment. Put new shared settings in `_default`.
 - `prd.helprv.com` and `www.helprv.com` should 301 to `https://helprv.com` through Cloudflare Redirect Rules, not by serving a second copy of the site.
