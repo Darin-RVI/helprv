@@ -3,6 +3,10 @@
 		{
 			"name": "helprv",
 			"path": "."
+		},
+		{
+			"name": "helprv.wiki",
+			"path": "../helprv.wiki"
 		}
 	],
 	"settings": {}
